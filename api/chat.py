@@ -6,6 +6,7 @@ from api.auth import require_authentication
 from core.ai_service import get_ai_response
 from database.db import (
     create_tables,
+    create_memory_table,
     load_conversation,
     save_message,
     clear_conversation,
@@ -25,7 +26,9 @@ class ChatRequest(BaseModel):
 @router.on_event("startup")
 def initialize_chat():
     create_tables()
+    create_memory_table()
 
+    print("Aaron database initialized successfully!")
 
 @router.get("/history")
 def get_chat_history():
