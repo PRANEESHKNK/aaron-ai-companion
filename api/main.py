@@ -1,9 +1,12 @@
+from api.chat import router as chat_router
 from fastapi import FastAPI, HTTPException, Query, Depends
 from fastapi.middleware.cors import CORSMiddleware
 from requests.exceptions import RequestException
 from services.birthday_service import get_birthday_status
 from api.books import router as books_router
 from api.academics import router as academics_router
+from api.planner import router as planner_router
+
 from database.movie_repository import (
     save_movie,
     add_to_watchlist,
@@ -84,6 +87,8 @@ app.include_router(auth_router)
 app.include_router(birthday_router)
 app.include_router(books_router)
 app.include_router(academics_router)
+app.include_router(planner_router)
+app.include_router(chat_router)
 print("DEBUG ENVIRONMENT:", repr(ENVIRONMENT))
 print("DEBUG IS_PRODUCTION:", repr(IS_PRODUCTION))
 print("DEBUG FRONTEND_ORIGINS:", repr(frontend_origins))

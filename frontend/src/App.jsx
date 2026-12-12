@@ -1,6 +1,6 @@
 
 import { useState, useEffect } from "react";
-
+import AIChat from "./pages/AIChat";
 import BirthdayExperience from "./pages/BirthdayExperience";
 import MovieLounge from "./pages/MovieLounge";
 import Watchlist from "./pages/Watchlist";
@@ -200,7 +200,9 @@ function App() {
 
             </div>
           </>
+	) : activePage === "AI Chat" ? (
 
+  <AIChat />
         ) : activePage === "Movie Lounge" ? (
 
           <MovieLounge />
@@ -245,6 +247,7 @@ function App() {
               This section is coming soon.
               We're building it step by step!
             </p>
+
 
           </div>
 

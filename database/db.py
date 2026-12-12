@@ -1,12 +1,12 @@
-
 import sqlite3
 
 DB_NAME = "database/aaron.db"
 
 
 def get_connection():
-    connection = sqlite3.connect(DB_NAME)
-    return connection
+    conn = sqlite3.connect(DB_NAME)
+    conn.row_factory = sqlite3.Row
+    return conn
 
 def create_tables():
 
@@ -148,3 +148,11 @@ def get_memories():
     connection.close()
 
     return memories
+def clear_conversation():
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    cursor.execute("DELETE FROM conversations")
+
+    conn.commit()
+    conn.close()

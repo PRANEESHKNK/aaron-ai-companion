@@ -1,4 +1,4 @@
-
+﻿
 const API_BASE_URL =
   import.meta.env.VITE_API_BASE_URL || "http://localhost:8000";
 
@@ -142,7 +142,7 @@ export async function removeBookFromReadingList(bookId) {
   });
 }
 
-// ACADEMICS — PDF STUDY ASSISTANT
+// ACADEMICS ΓÇö PDF STUDY ASSISTANT
 
 export async function uploadAcademicPDF(file) {
   const formData = new FormData();
@@ -195,3 +195,55 @@ export async function askAcademicQuestion(
   });
 }
 
+
+// ===============================
+// AI PLANNER API
+// ===============================
+
+export const getPlannerTasks = () => {
+  return apiRequest("/planner/tasks");
+};
+
+export const createPlannerTask = (taskData) => {
+  return apiRequest("/planner/tasks", {
+    method: "POST",
+    body: JSON.stringify(taskData),
+  });
+};
+
+export const updatePlannerTask = (taskId, taskData) => {
+  return apiRequest(`/planner/tasks/${encodeURIComponent(taskId)}`, {
+    method: "PUT",
+    body: JSON.stringify(taskData),
+  });
+};
+
+export const updatePlannerTaskCompletion = (taskId, completed) => {
+  return apiRequest(`/planner/tasks/${encodeURIComponent(taskId)}/complete`, {
+    method: "PATCH",
+    body: JSON.stringify({ completed }),
+  });
+};
+
+export const deletePlannerTask = (taskId) => {
+  return apiRequest(`/planner/tasks/${encodeURIComponent(taskId)}`, {
+    method: "DELETE",
+  });
+};
+export const suggestPlannerTask = (request) =>
+  apiRequest("/planner/suggest", {
+    method: "POST",
+    body: JSON.stringify({ request }),
+  });
+export const getChatHistory = () =>
+  apiRequest("/chat/history");
+
+export const sendChatMessage = (message) =>
+  apiRequest("/chat", {
+    method: "POST",
+    body: JSON.stringify({ message }),
+  });
+export const clearChatHistory = () =>
+  apiRequest("/chat/history", {
+    method: "DELETE",
+  });
