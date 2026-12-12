@@ -40,10 +40,11 @@ def get_chat_history():
         return {
             "messages": load_conversation()
         }
-    except Exception:
+    except Exception as error:
+        print("CHAT ERROR:", repr(error))
         raise HTTPException(
             status_code=500,
-            detail="Unable to load conversation history."
+            detail="Unable to process your message."
         )
 
 
