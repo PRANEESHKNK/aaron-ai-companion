@@ -1,4 +1,4 @@
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Query, Depends
 from fastapi.middleware.cors import CORSMiddleware
 from requests.exceptions import RequestException
 from services.birthday_service import get_birthday_status
@@ -24,7 +24,7 @@ import os
 from dotenv import load_dotenv
 from starlette.middleware.sessions import SessionMiddleware
 
-from api.auth import router as auth_router
+from api.auth import router as auth_router, require_authentication
 from api.birthday import router as birthday_router
 app = FastAPI(
     title="Aaron API",
@@ -76,3 +76,209 @@ app.add_middleware(
     allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allow_headers=["Content-Type", "Authorization"],
 )
+# REGISTER ROUTERS
+
+app.include_router(auth_router)
+app.include_router(birthday_router)
+app.include_router(books_router)
+app.include_router(academics_router)
+
+
+# HOME
+
+@app.get("/")
+def home():
+    return {
+        "message": "Welcome to Aaron API!",
+        "status": "running"
+    }
+
+
+# HEALTH CHECK
+
+@app.get("/health")
+def health_check():
+    return {"status": "healthy"}
+
+
+# BIRTHDAY STATUS
+
+@app.get("/birthday/status")
+def birthday_status():
+    return get_birthday_status()
+
+
+# MOVIE SEARCH
+
+@app.get(
+    "/movies/search",
+    dependencies=[Depends(require_authentication)]
+)
+def movie_search(
+    query: str,
+    page: int = Query(default=1, ge=1)
+):
+    try:
+        movies = search_movies(query, page)
+
+        return {
+            "total_results": len(movies),
+            "movies": movies
+        }
+
+    except RequestException:
+        raise HTTPException(503, "TMDB service unavailable")
+
+
+# MOVIE DISCOVERY
+
+@app.get(
+    "/movies/discover",
+    dependencies=[Depends(require_authentication)]
+)
+def discover_movies(page: int = Query(default=1, ge=1)):
+    try:
+        movies = discover_hollywood_movies(page)
+
+        return {
+            "total_results": len(movies),
+            "movies": movies
+        }
+
+    except RequestException:
+        raise HTTPException(503, "TMDB service unavailable")
+
+
+# MOVIE DETAILS
+
+@app.get(
+    "/movies/{movie_id}",
+    dependencies=[Depends(require_authentication)]
+)
+def movie_details(movie_id: int):
+
+    if movie_id <= 0:
+        raise HTTPException(400, "Invalid movie ID")
+
+    try:
+        movie = get_movie_details(movie_id)
+
+        if not movie or not movie.get("id"):
+            raise HTTPException(404, "Movie not found")
+
+        return movie
+
+    except RequestException:
+        raise HTTPException(503, "TMDB service unavailable")
+
+
+# WATCH PROVIDERS
+
+@app.get(
+    "/movies/{movie_id}/watch-providers",
+    dependencies=[Depends(require_authentication)]
+)
+def movie_watch_providers(movie_id: int):
+
+    if movie_id <= 0:
+        raise HTTPException(400, "Invalid movie ID")
+
+    try:
+        providers = get_movie_watch_providers(movie_id)
+
+        return {
+            "movie_id": movie_id,
+            "region": "IN",
+            "availability": providers
+        }
+
+    except RequestException:
+        raise HTTPException(503, "TMDB service unavailable")
+
+
+# ADD TO WATCHLIST
+
+@app.post(
+    "/watchlist/{movie_id}",
+    dependencies=[Depends(require_authentication)]
+)
+def add_movie_to_watchlist(movie_id: int):
+
+    try:
+        movie = get_movie_details(movie_id)
+
+        if not movie:
+            raise HTTPException(404, "Movie not found")
+
+        save_movie(movie)
+        add_to_watchlist(movie_id)
+
+        return {"message": "Movie added to watchlist"}
+
+    except HTTPException:
+        raise
+
+    except Exception:
+        raise HTTPException(400, "Unable to add movie to watchlist")
+
+
+# VIEW WATCHLIST
+
+@app.get(
+    "/watchlist",
+    dependencies=[Depends(require_authentication)]
+)
+def view_watchlist():
+    return {"watchlist": get_watchlist()}
+
+
+# REMOVE FROM WATCHLIST
+
+@app.delete(
+    "/watchlist/{movie_id}",
+    dependencies=[Depends(require_authentication)]
+)
+def delete_movie_from_watchlist(movie_id: int):
+
+    if movie_id <= 0:
+        raise HTTPException(400, "Invalid movie ID")
+
+    remove_from_watchlist(movie_id)
+
+    return {"message": "Movie removed from watchlist"}
+
+
+# MARK AS WATCHED
+
+@app.post(
+    "/watched/{movie_id}",
+    dependencies=[Depends(require_authentication)]
+)
+def mark_movie_watched(
+    movie_id: int,
+    rating: float | None = Query(default=None, ge=0, le=10),
+    review: str | None = None
+):
+    if movie_id <= 0:
+        raise HTTPException(400, "Invalid movie ID")
+
+    try:
+        mark_as_watched(movie_id, rating, review)
+
+        return {"message": "Movie marked as watched"}
+
+    except Exception:
+        raise HTTPException(
+            400,
+            "Unable to mark movie as watched."
+        )
+
+
+# VIEW WATCHED MOVIES
+
+@app.get(
+    "/watched",
+    dependencies=[Depends(require_authentication)]
+)
+def view_watched_movies():
+    return {"watched_movies": get_watched_movies()}
