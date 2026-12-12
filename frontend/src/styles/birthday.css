@@ -1,0 +1,956 @@
+
+/* =========================================
+   FULLSCREEN CINEMATIC GALLERY
+========================================= */
+
+.memory-gallery:fullscreen {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  min-height: 100%;
+  box-sizing: border-box;
+  padding: 25px 35px;
+  margin: 0;
+  overflow-y: auto;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      #241632 0%,
+      #0b0914 75%
+    );
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.memory-gallery:fullscreen .memory-stage {
+  width: min(92vw, 1500px);
+  max-width: none;
+  height: 65vh;
+  max-height: none;
+  min-height: 0;
+}
+
+.memory-gallery:fullscreen .gallery-heading {
+  font-size: clamp(30px, 4vw, 52px);
+}
+
+.memory-gallery:fullscreen .memory-image {
+  object-fit: contain;
+}
+
+.memory-gallery:fullscreen .gallery-thumbnails {
+  margin-top: 18px;
+}
+
+.memory-gallery:fullscreen .gallery-controls {
+  margin-top: 18px;
+}
+
+.memory-gallery:fullscreen .gallery-finale {
+  margin-top: 15px;
+}
+
+.memory-gallery:fullscreen .gallery-eyebrow {
+  margin-bottom: 8px;
+}
+
+.memory-gallery:fullscreen .gallery-subtitle {
+  margin-bottom: 18px;
+}
+
+/* FULLSCREEN MOBILE */
+
+@media (max-width: 600px) {
+  .memory-gallery:fullscreen {
+    padding: 15px;
+    justify-content: center;
+  }
+
+  .memory-gallery:fullscreen .memory-stage {
+    width: 100%;
+    height: 65vh;
+    min-height: 0;
+  }
+
+  .memory-gallery:fullscreen .gallery-controls {
+    gap: 8px;
+  }
+
+  .memory-gallery:fullscreen .gallery-button {
+    padding: 9px 12px;
+    font-size: 12px;
+  }
+}
+
+/* FIX: PREVENT THUMBNAILS FROM APPEARING FULL SIZE */
+
+.memory-gallery .gallery-thumbnails {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 850px;
+  margin: 28px auto 0;
+  overflow-x: auto;
+}
+
+.memory-gallery .gallery-thumbnail {
+  display: block !important;
+  position: relative;
+  flex: 0 0 64px !important;
+  width: 64px !important;
+  height: 76px !important;
+  min-width: 64px;
+  padding: 3px;
+  overflow: hidden;
+}
+
+.memory-gallery .gallery-thumbnail img {
+  display: block !important;
+  position: static !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: cover !important;
+}
+
+.memory-gallery:fullscreen .gallery-thumbnails {
+  flex: 0 0 auto;
+  max-width: 850px;
+  margin-top: 18px;
+}
+
+.memory-gallery:fullscreen .gallery-thumbnail {
+  flex: 0 0 64px !important;
+  width: 64px !important;
+  height: 76px !important;
+}
+
+.memory-gallery .memory-stage > .memory-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* =========================================
+   CINEMATIC FULLSCREEN MODE — FINAL POLISH
+========================================= */
+
+.memory-gallery:fullscreen {
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  max-width: none;
+  box-sizing: border-box;
+  padding: 18px 30px;
+  overflow-y: auto;
+
+  background:
+    radial-gradient(ellipse at 50% 35%, #30203f 0%, #130e1e 55%, #080710 100%);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Hide introductory headings in fullscreen */
+
+.memory-gallery:fullscreen .gallery-eyebrow,
+.memory-gallery:fullscreen .gallery-heading,
+.memory-gallery:fullscreen .gallery-subtitle {
+  display: none;
+}
+
+/* Let the photograph take centre stage */
+
+.memory-gallery:fullscreen .memory-stage {
+  width: min(94vw, 1600px);
+  height: 76vh;
+  max-width: none;
+  max-height: none;
+  min-height: 0;
+  padding: 8px;
+  border-radius: 16px;
+  background: rgba(20, 14, 31, 0.8);
+}
+
+/* Smooth photograph presentation */
+
+.memory-gallery:fullscreen .memory-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+/* Subtle caption */
+
+.memory-gallery:fullscreen .memory-caption {
+  margin-top: 12px;
+  font-size: 16px;
+}
+
+/* Compact bottom toolbar */
+
+.memory-gallery:fullscreen .gallery-controls {
+  order: 4;
+  width: 100%;
+  gap: 12px;
+  margin-top: 15px;
+  padding: 12px;
+  border: 1px solid rgba(196, 165, 253, 0.12);
+  border-radius: 40px;
+  background: rgba(255, 255, 255, 0.045);
+  backdrop-filter: blur(14px);
+}
+
+/* Progress bar */
+
+.memory-gallery:fullscreen .gallery-progress {
+  order: 3;
+  margin-top: 14px;
+}
+
+/* Thumbnails */
+
+.memory-gallery:fullscreen .gallery-thumbnails {
+  order: 2;
+  margin-top: 15px;
+  padding: 5px;
+}
+
+.memory-gallery:fullscreen .gallery-thumbnail {
+  flex: 0 0 52px !important;
+  width: 52px !important;
+  height: 62px !important;
+}
+
+/* Hide back button while fullscreen */
+
+.memory-gallery:fullscreen > button:last-child {
+  display: none;
+}
+
+/* Golden finale */
+
+.memory-gallery:fullscreen .gallery-stage.featured {
+  border-color: rgba(245, 211, 154, 0.8);
+}
+
+.memory-gallery:fullscreen .gallery-finale {
+  margin-top: 12px;
+  font-size: 19px;
+}
+
+/* Mobile fullscreen */
+
+@media (max-width: 600px) {
+  .memory-gallery:fullscreen {
+    padding: 12px;
+  }
+
+  .memory-gallery:fullscreen .memory-stage {
+    width: 100%;
+    height: 72vh;
+    padding: 5px;
+  }
+
+  .memory-gallery:fullscreen .gallery-controls {
+    gap: 6px;
+    padding: 8px;
+  }
+
+  .memory-gallery:fullscreen .gallery-button {
+    padding: 8px 11px;
+    font-size: 11px;
+  }
+
+  .memory-gallery:fullscreen .gallery-thumbnail {
+    flex-basis: 43px !important;
+    width: 43px !important;
+    height: 52px !important;
+  }
+}
+
+/* =========================================
+   FLOATING BIRTHDAY MUSIC PLAYER
+========================================= */
+
+.birthday-music-player {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  padding: 12px 18px;
+  border: 1px solid rgba(196, 165, 253, 0.25);
+  border-radius: 40px;
+
+  background: rgba(30, 20, 45, 0.85);
+  backdrop-filter: blur(16px);
+
+  color: #eadcff;
+  box-shadow: 0 8px 35px rgba(0, 0, 0, 0.35);
+
+  font-size: 13px;
+}
+
+.birthday-music-player button {
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  color: #d8baff;
+  font-size: 18px;
+  transition: transform 0.2s ease;
+}
+
+.birthday-music-player button:hover {
+  transform: scale(1.2);
+  color: #ffffff;
+}
+
+@media (max-width: 600px) {
+  .birthday-music-player {
+    bottom: 15px;
+    right: 12px;
+    padding: 10px 13px;
+    gap: 9px;
+  }
+}
+
+
+/* =========================================
+   CINEMATIC BIRTHDAY GALLERY ENTRANCE
+========================================= */
+
+.memory-gallery {
+  animation: galleryEntrance 1.2s ease both;
+}
+
+@keyframes galleryEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+/* Heading reveal */
+
+.gallery-eyebrow,
+.gallery-heading,
+.gallery-subtitle {
+  animation: textReveal 1s ease both;
+}
+
+.gallery-heading {
+  animation-delay: 0.2s;
+}
+
+.gallery-subtitle {
+  animation-delay: 0.35s;
+}
+
+@keyframes textReveal {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   CINEMATIC PHOTO FRAME
+========================================= */
+
+.memory-stage {
+  animation: photoEntrance 1s ease both;
+}
+
+@keyframes photoEntrance {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* =========================================
+   FINAL FAVOURITE PHOTO REVEAL
+========================================= */
+
+.memory-stage.featured {
+  border: 2px solid rgba(255, 215, 120, 0.8);
+  box-shadow:
+    0 0 25px rgba(255, 195, 90, 0.25),
+    0 0 65px rgba(255, 195, 90, 0.12);
+  animation: favouriteReveal 2s ease both;
+}
+
+.memory-stage.featured .memory-image {
+  animation: favouriteZoom 12s ease-in-out both;
+}
+
+@keyframes favouriteReveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+    box-shadow: 0 0 0 transparent;
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow:
+      0 0 25px rgba(255, 195, 90, 0.25),
+      0 0 65px rgba(255, 195, 90, 0.12);
+  }
+}
+
+@keyframes favouriteZoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.07);
+  }
+}
+
+.featured-caption {
+  color: #f6d58b !important;
+  font-size: 1.1rem;
+  letter-spacing: 0.04em;
+  animation: textReveal 1.5s ease both;
+}
+
+.gallery-finale {
+  animation: finaleReveal 2s ease both;
+  animation-delay: 0.4s;
+}
+
+@keyframes finaleReveal {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Accessibility: respect reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .memory-gallery,
+  .gallery-eyebrow,
+  .gallery-heading,
+  .gallery-subtitle,
+  .memory-stage,
+  .memory-stage.featured,
+  .memory-stage.featured .memory-image,
+  .featured-caption,
+  .gallery-finale {
+    animation: none !important;
+  }
+}
+
+/* STRONG GOLDEN FRAME FOR AKSHAYA'S FAVOURITE PHOTO */
+
+.memory-stage.featured {
+  position: relative !important;
+  border: 3px solid #e8bd65 !important;
+  outline: 2px solid rgba(255, 215, 120, 0.45) !important;
+  outline-offset: 5px !important;
+
+  box-shadow:
+    0 0 12px #e8bd65,
+    0 0 28px rgba(232, 189, 101, 0.75),
+    0 0 55px rgba(232, 189, 101, 0.4),
+    inset 0 0 15px rgba(255, 215, 120, 0.2) !important;
+}
+
+.memory-stage.featured::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid rgba(255, 230, 170, 0.65);
+  pointer-events: none;
+  box-shadow: inset 0 0 25px rgba(232, 189, 101, 0.25);
+}
+
+.featured-caption {
+  color: #ffd978 !important;
+  text-shadow: 0 0 12px rgba(255, 215, 120, 0.8);
+}
+
+/* =========================================
+   AKSHAYA'S PERSONAL BIRTHDAY LETTER
+========================================= */
+
+.birthday-letter-card {
+  border: 1px solid rgba(167, 139, 250, 0.25);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Large centered birthday heading */
+
+.birthday-main-title {
+  text-align: center;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: 0.025em;
+  color: #7650a8;
+  text-shadow:
+    0 2px 0 rgba(255, 215, 120, 0.5),
+    0 0 18px rgba(167, 139, 250, 0.25);
+  margin-bottom: 2.5rem;
+}
+
+/* Letter content */
+
+.birthday-letter-content {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 2;
+  color: #30243b;
+}
+
+.birthday-letter-content h2:first-child {
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: #7650a8;
+  margin-bottom: 1.5rem;
+}
+
+.birthday-letter-content p {
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+}
+/* Emotional closing */
+
+.birthday-love-line {
+  font-weight: 800;
+  color: #7650a8;
+  font-size: 1.15rem;
+  margin-top: 2rem;
+}
+
+/* Annaya signature */
+
+.birthday-signature {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(118, 80, 168, 0.25);
+}
+
+.birthday-signature h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: #7650a8;
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 640px) {
+  .birthday-letter-content {
+    font-size: 1rem;
+    line-height: 1.85;
+  }
+
+  .birthday-main-title {
+    margin-bottom: 2rem;
+  }
+}
+
+/* =========================================
+   AARON — CINEMATIC BIRTHDAY ENVELOPE
+========================================= */
+
+.birthday-scene {
+  width: 100%;
+  min-height: 340px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1200px;
+  margin: 20px auto;
+}
+
+.birthday-envelope {
+  position: relative;
+  display: block;
+  width: min(340px, 85vw);
+  height: 210px;
+  padding: 0;
+  border: none;
+  border-radius: 5px;
+  background: linear-gradient(145deg, #a78bfa, #7650a8);
+  cursor: pointer;
+  transform-style: preserve-3d;
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.45),
+    0 0 30px rgba(167, 139, 250, 0.25);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.birthday-envelope:hover:not(.open) {
+  transform: translateY(-7px);
+  box-shadow:
+    0 25px 45px rgba(0, 0, 0, 0.5),
+    0 0 40px rgba(167, 139, 250, 0.4);
+}
+
+/* LETTER INSIDE ENVELOPE */
+
+.birthday-envelope .birthday-letter {
+  position: absolute;
+  left: 5%;
+  top: 5%;
+  width: 90%;
+  height: 90%;
+  background: #f5ebdd;
+  color: #30243b;
+  border-radius: 4px;
+  z-index: 1;
+  transform: translateY(0);
+  transition: transform 1.2s ease;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* ENVELOPE FRONT POCKET */
+
+.birthday-envelope .envelope-pocket {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: linear-gradient(
+    145deg,
+    #b49af5 0%,
+    #9371d0 50%,
+    #7650a8 100%
+  );
+  clip-path: polygon(
+    0 0,
+    50% 58%,
+    100% 0,
+    100% 100%,
+    0 100%
+  );
+  border-radius: 5px;
+}
+
+/* ENVELOPE TRIANGULAR FLAP */
+
+.birthday-envelope .envelope-flap {
+  position: absolute;
+  inset: 0;
+  height: 110px;
+  z-index: 4;
+  background: linear-gradient(145deg, #d0baff, #9875d6);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  transition:
+    transform 0.9s ease,
+    z-index 0s linear 0.45s;
+  backface-visibility: visible;
+}
+
+/* GOLDEN WAX SEAL */
+
+.birthday-envelope .wax-seal {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  top: 95px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    circle at 35% 30%,
+    #fff0ad,
+    #e3b64f 55%,
+    #a97722
+  );
+  color: #684315;
+  border: 2px solid #f8df91;
+  box-shadow:
+    0 3px 10px rgba(0, 0, 0, 0.3),
+    0 0 15px rgba(255, 215, 120, 0.4);
+}
+
+/* ENVELOPE OPENING */
+
+.birthday-envelope.open {
+  transform: translateY(30px);
+  pointer-events: none;
+}
+
+.birthday-envelope.open .envelope-flap {
+  transform: rotateX(180deg);
+  z-index: 0;
+}
+
+.birthday-envelope.open .wax-seal {
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.birthday-envelope.open .birthday-letter {
+  transform: translateY(-155px);
+}
+
+/* MOBILE ENVELOPE */
+
+@media (max-width: 600px) {
+  .birthday-scene {
+    min-height: 300px;
+  }
+
+  .birthday-envelope {
+    width: min(300px, 85vw);
+    height: 185px;
+  }
+
+  .birthday-envelope .envelope-flap {
+    height: 95px;
+  }
+
+  .birthday-envelope .wax-seal {
+    top: 83px;
+  }
+
+  .birthday-envelope.open .birthday-letter {
+    transform: translateY(-135px);
+  }
+}
+
+/* RESPECT REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .birthday-envelope,
+  .birthday-envelope * {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* =========================================
+   LUXURY OVERSIZED BIRTHDAY ENVELOPE
+========================================= */
+
+.birthday-scene {
+  min-height: 530px;
+  perspective: 1600px;
+}
+
+.birthday-envelope {
+  width: min(520px, 88vw);
+  height: 320px;
+  border-radius: 12px;
+  box-shadow:
+    0 30px 70px rgba(0, 0, 0, 0.5),
+    0 0 45px rgba(167, 139, 250, 0.3);
+}
+
+/* Larger letter */
+
+.birthday-envelope .birthday-letter {
+  left: 6%;
+  width: 88%;
+  height: 94%;
+  border-radius: 8px;
+}
+
+/* Rich purple front pocket */
+
+.birthday-envelope .envelope-pocket {
+  background: linear-gradient(
+    145deg,
+    #c2a9ff,
+    #9875d6 55%,
+    #7045a5
+  );
+}
+
+/* Larger triangular flap */
+
+.birthday-envelope .envelope-flap {
+  height: 175px;
+  background: linear-gradient(
+    145deg,
+    #dfd0ff,
+    #a78bfa 65%,
+    #8057bd
+  );
+}
+
+/* Larger golden wax seal */
+
+.birthday-envelope .wax-seal {
+  top: 145px;
+  width: 68px;
+  height: 68px;
+  border: 3px solid #ffe4a0;
+  font-size: 28px;
+  box-shadow:
+    0 5px 15px rgba(0, 0, 0, 0.35),
+    0 0 25px rgba(255, 215, 120, 0.6);
+}
+
+/* More dramatic opening */
+
+.birthday-envelope.open .birthday-letter {
+  transform: translateY(-230px);
+}
+
+.birthday-envelope.open {
+  transform: translateY(55px);
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .birthday-scene {
+    min-height: 390px;
+  }
+
+  .birthday-envelope {
+    width: 88vw;
+    height: 230px;
+  }
+
+  .birthday-envelope .envelope-flap {
+    height: 125px;
+  }
+
+  .birthday-envelope .wax-seal {
+    top: 105px;
+    width: 55px;
+    height: 55px;
+  }
+
+  .birthday-envelope.open .birthday-letter {
+    transform: translateY(-170px);
+  }
+}
+
+/* =========================================
+   PREMIUM BIRTHDAY LETTER TYPOGRAPHY
+========================================= */
+
+.birthday-letter-card {
+  max-width: 850px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 55px 65px !important;
+  border-radius: 18px;
+}
+
+/* Birthday heading */
+
+.birthday-main-title {
+  font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+  line-height: 1.25;
+  margin-bottom: 3rem;
+  text-align: center;
+  color: #7650a8;
+  text-shadow:
+    0 2px 0 rgba(255, 215, 120, 0.6),
+    0 0 22px rgba(167, 139, 250, 0.3);
+}
+
+/* Letter content */
+
+.birthday-letter-content {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+  font-weight: 700;
+  line-height: 2.1;
+  letter-spacing: 0.01em;
+  color: #30243b;
+}
+
+.birthday-letter-content h2:first-child {
+  font-size: 1.8rem;
+  line-height: 1.4;
+  margin-bottom: 2rem;
+  color: #7650a8;
+}
+
+.birthday-letter-content p {
+  margin-bottom: 2rem;
+}
+
+/* Emotional closing */
+
+.birthday-love-line {
+  font-size: 1.2rem;
+  font-weight: 900;
+  line-height: 1.8;
+  color: #7650a8;
+  margin-top: 2.5rem;
+}
+
+/* Annaya signature */
+
+.birthday-signature {
+  margin-top: 3rem;
+  padding-top: 2rem;
+}
+
+.birthday-signature h2 {
+  font-size: 2rem;
+  font-weight: 900;
+  color: #7650a8;
+}
+
+/* Mobile layout */
+
+@media (max-width: 640px) {
+  .birthday-letter-card {
+    padding: 30px 22px !important;
+  }
+
+  .birthday-main-title {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+  }
+
+  .birthday-letter-content {
+    font-size: 1rem;
+    line-height: 1.9;
+  }
+
+  .birthday-letter-content p {
+    margin-bottom: 1.5rem;
+  }
+}

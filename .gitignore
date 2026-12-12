@@ -1,0 +1,42 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# React
+node_modules/
+dist/
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Private files
+uploads/
+private_photos/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+# Private birthday media
+private_media/
+
+# Sensitive credentials
+*.pem
+*.key
+secrets/
+
+# Python cache
+.pytest_cache/
+.mypy_cache/
