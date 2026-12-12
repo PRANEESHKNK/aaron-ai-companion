@@ -52,7 +52,9 @@ else:
     frontend_origins = [
         "http://localhost:5173"
     ]
-
+print("ENVIRONMENT:", ENVIRONMENT)
+print("IS_PRODUCTION:", IS_PRODUCTION)
+print("CORS ALLOWED ORIGINS:", repr(frontend_origins))
 # Session configuration
 session_secret = os.getenv("SESSION_SECRET")
 
