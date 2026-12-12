@@ -84,7 +84,9 @@ app.include_router(auth_router)
 app.include_router(birthday_router)
 app.include_router(books_router)
 app.include_router(academics_router)
-
+print("DEBUG ENVIRONMENT:", repr(ENVIRONMENT))
+print("DEBUG IS_PRODUCTION:", repr(IS_PRODUCTION))
+print("DEBUG FRONTEND_ORIGINS:", repr(frontend_origins))
 
 # HOME
 
