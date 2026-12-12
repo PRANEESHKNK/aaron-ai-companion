@@ -1,22 +1,15 @@
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 from requests.exceptions import RequestException
+
+from api.auth import require_authentication
+from core.ai_service import get_ai_response
 from database.db import (
     create_tables,
     load_conversation,
     save_message,
     clear_conversation,
 )
-from api.auth import require_authentication
-
-from core.ai_service import get_ai_response
-
-from database.db import (
-    create_tables,
-    load_conversation,
-    save_message
-)
-
 
 router = APIRouter(
     prefix="/chat",
@@ -37,20 +30,17 @@ def initialize_chat():
 @router.get("/history")
 def get_chat_history():
     try:
-        return {
-            "messages": load_conversation()
-        }
+        return {"messages": load_conversation()}
     except Exception as error:
-        print("CHAT ERROR:", repr(error))
+        print("CHAT HISTORY ERROR:", repr(error))
         raise HTTPException(
             status_code=500,
-            detail="Unable to process your message."
+            detail="Unable to load conversation history."
         )
 
 
 @router.post("")
 def send_chat_message(data: ChatRequest):
-
     user_message = data.message.strip()
 
     if not user_message:
@@ -60,52 +50,53 @@ def send_chat_message(data: ChatRequest):
         )
 
     try:
-        # Load existing conversation.
         conversation = load_conversation()
 
-        # Add the current user message.
         conversation.append({
             "role": "user",
             "content": user_message
         })
 
-        # Generate Aaron's response.
         ai_reply = get_ai_response(conversation)
 
         if not ai_reply or not ai_reply.strip():
             raise ValueError("AI returned an empty response.")
 
-        # Save both messages after successful AI generation.
         save_message("user", user_message)
         save_message("assistant", ai_reply)
 
-        return {
-            "reply": ai_reply
-        }
+        return {"reply": ai_reply}
 
-    except RequestException:
+    except RequestException as error:
+        print("OPENROUTER REQUEST ERROR:", repr(error))
         raise HTTPException(
             status_code=502,
             detail="Aaron's AI service is temporarily unavailable."
         )
 
     except ValueError as error:
+        print("AI CONFIGURATION ERROR:", repr(error))
         raise HTTPException(
             status_code=503,
             detail=str(error)
         )
 
-    except Exception:
+    except Exception as error:
+        print("CHAT PROCESSING ERROR:", repr(error))
         raise HTTPException(
             status_code=500,
             detail="Unable to process your message."
         )
+
+
 @router.delete("/history")
 def delete_chat_history():
     try:
         clear_conversation()
         return {"message": "Chat history cleared successfully."}
-    except Exception:
+
+    except Exception as error:
+        print("CHAT CLEAR ERROR:", repr(error))
         raise HTTPException(
             status_code=500,
             detail="Unable to clear conversation history."
